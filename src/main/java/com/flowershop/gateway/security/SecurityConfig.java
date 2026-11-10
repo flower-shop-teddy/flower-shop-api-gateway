@@ -39,6 +39,10 @@ public class SecurityConfig {
                         .pathMatchers(HttpMethod.GET, "/api/v1/flowers", "/api/v1/flowers/**").permitAll()
                         // ...và xem sản phẩm còn hàng không (chỉ còn/hết, không lộ số lượng)
                         .pathMatchers(HttpMethod.GET, "/api/v1/inventory/availability").permitAll()
+                        // Chính sách cọc + hotline: xem trước khi đặt
+                        .pathMatchers(HttpMethod.GET, "/api/v1/orders/policy").permitAll()
+                        // SePay báo tiền vào: không có JWT, payment-service tự kiểm tra API key
+                        .pathMatchers(HttpMethod.POST, "/api/v1/payments/webhooks/sepay").permitAll()
                         .pathMatchers("/actuator/health/**", "/actuator/info").permitAll()
                         .anyExchange().authenticated())
                 .oauth2ResourceServer(rs -> rs

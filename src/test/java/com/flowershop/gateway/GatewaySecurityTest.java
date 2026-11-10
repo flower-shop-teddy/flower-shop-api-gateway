@@ -54,6 +54,9 @@ class GatewaySecurityTest {
         assertPassesSecurity(client.get().uri("/.well-known/jwks.json").exchange().returnResult(Void.class).getStatus());
         assertPassesSecurity(client.get().uri("/api/v1/inventory/availability?sku=X").exchange()
                 .returnResult(Void.class).getStatus());
+        assertPassesSecurity(client.get().uri("/api/v1/orders/policy").exchange().returnResult(Void.class).getStatus());
+        assertPassesSecurity(client.post().uri("/api/v1/payments/webhooks/sepay").exchange()
+                .returnResult(Void.class).getStatus());
     }
 
     @Test
@@ -62,6 +65,8 @@ class GatewaySecurityTest {
         client.post().uri("/api/v1/inventory/lots").exchange().expectStatus().isUnauthorized();
         client.post().uri("/api/v1/orders/me").exchange().expectStatus().isUnauthorized();
         client.get().uri("/api/v1/orders").exchange().expectStatus().isUnauthorized();
+        client.get().uri("/api/v1/payments/orders/DH_0000001").exchange().expectStatus().isUnauthorized();
+        client.post().uri("/api/v1/payments/TT_0000001/mark-paid").exchange().expectStatus().isUnauthorized();
     }
 
     @Test
